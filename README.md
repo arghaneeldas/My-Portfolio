@@ -7,17 +7,16 @@
 A cinematic, scroll-driven portfolio built with plain HTML, SCSS and vanilla JavaScript.<br>
 No framework, no build step, plus a live dashboard of my GitHub and LeetCode activity.
 
-[**🌐 Visit the site**](https://arghaneel.github.io/My-Portfolio/) &nbsp;·&nbsp;
-[Paper mode](https://arghaneel.github.io/My-Portfolio/paper/) &nbsp;·&nbsp;
-[Live dashboard](https://arghaneel.github.io/My-Portfolio/dashboard/) &nbsp;·&nbsp;
+[**🌐 Visit the site**](https://arghaneel-portfolio.vercel.app/) &nbsp;·&nbsp;
+[Paper mode](https://arghaneel-portfolio.vercel.app/paper/) &nbsp;·&nbsp;
+[Live dashboard](https://arghaneel-portfolio.vercel.app/dashboard/) &nbsp;·&nbsp;
 [CV](v1/img/Arghaneel_Das_CV.pdf)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![SCSS](https://img.shields.io/badge/SCSS-CC6699?logo=sass&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![GSAP](https://img.shields.io/badge/GSAP-ScrollTrigger-88CE02?logo=greensock&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/Deployed%20on-GitHub%20Pages-222?logo=github&logoColor=white)
-[![Deploy portfolio](https://github.com/Arghaneel/My-Portfolio/actions/workflows/static.yml/badge.svg)](https://github.com/Arghaneel/My-Portfolio/actions/workflows/static.yml)
+[![Vercel](https://img.shields.io/badge/Hosted%20on-Vercel-000000?logo=vercel&logoColor=white)](https://arghaneel-portfolio.vercel.app/)
 
 </div>
 
@@ -27,7 +26,7 @@ No framework, no build step, plus a live dashboard of my GitHub and LeetCode act
 
 - **Two ways to read it.** The *cinematic* version builds each section as you scroll: selection boxes trace their borders, images wipe in behind a scan line, and text types itself out. *Paper mode* is a quiet, light, single-page version of the same content.
 - **Live dashboard, no server.** GitHub contributions, weekly activity, languages and recent repos, plus LeetCode solved-by-difficulty, submission calendar, ranking and badges. Every chart is hand-drawn SVG, with no chart library.
-- **Snapshot plus live refresh.** GitHub Actions fetches a fresh stats snapshot on every push and every 6 hours. The browser then refreshes it while the tab is open (GitHub every 5 min, LeetCode every 10 min).
+- **Snapshot plus live refresh.** The browser refreshes stats while the tab is open (GitHub every 5 min, LeetCode every 10 min). A snapshot generator is also included; the legacy GitHub Pages workflow is not part of the Vercel deployment.
 - **Zero build.** Plain HTML pages with relative links, so the site works on GitHub Pages, on a custom domain, or opened straight from disk.
 - **Accessible by default.** Visitors who prefer reduced motion, or whose CDN fails to load, get the full page without animation.
 
@@ -61,7 +60,7 @@ No framework, no build step, plus a live dashboard of my GitHub and LeetCode act
 | Data and charts | Vanilla JS, hand-built SVG charts, `localStorage` cache |
 | Data sources | GitHub REST + GraphQL, LeetCode GraphQL, with public API fallbacks |
 | Fonts | Anton, Inter Tight, JetBrains Mono (Google Fonts) |
-| CI/CD | GitHub Actions → GitHub Pages |
+| CI/CD | GitHub → Vercel |
 
 ## 📁 Project structure
 
@@ -76,7 +75,8 @@ My-Portfolio/
 │   ├── img/                         photo, favicon, CV
 │   └── README.md                    full editing guide
 ├── scripts/fetch-stats.mjs          builds the dashboard snapshot at deploy time
-└── .github/workflows/static.yml     deploys v1/ on every push to main and every 6 hours
+├── vercel.json                      static hosting and routing configuration
+└── .github/workflows/static.yml     legacy GitHub Pages workflow
 ```
 
 ## 🚀 Run it locally
@@ -97,12 +97,14 @@ node scripts/fetch-stats.mjs v1/data/stats.json
 
 ## ☁️ Deploy
 
-1. Push to `main`.
-2. One time only, in the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+1. Import this repository into [Vercel](https://vercel.com/new).
+2. Select **Other** as the framework preset and keep the root directory at the repository root (`./`).
+3. Deploy using the included `vercel.json`, which serves the static files in `v1/`.
+4. Push changes to `main` to trigger automatic deployments when the Vercel Git integration is enabled.
 
-No API keys or secrets are needed, because the workflow uses GitHub's built-in token. If a data source is down during a deploy, the previous snapshot is kept for that platform, so the dashboard never shows made-up numbers.
+**Production URL:** https://arghaneel-portfolio.vercel.app/
 
-> GitHub pauses scheduled workflows after 60 days without repository activity. Any push turns them back on.
+No frontend build or environment variables are required for static hosting. The custom domain migration is pending.
 
 ## ✏️ Editing
 
@@ -127,7 +129,7 @@ To animate a new element on a cinematic page, add a `data-b` attribute (`frame`,
 [![Email](https://img.shields.io/badge/Email-arghaneeldas29%40gmail.com-D14836?logo=gmail&logoColor=white)](mailto:arghaneeldas29@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-arghaneel--das-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/arghaneel-das-690b4b355)
 [![LeetCode](https://img.shields.io/badge/LeetCode-arghaneel__das-FFA116?logo=leetcode&logoColor=black)](https://leetcode.com/u/arghaneel_das/)
-[![Instagram](https://img.shields.io/badge/Instagram-arghaneel__das-E4405F?logo=instagram&logoColor=white)](https://instagram.com/arghaneel_das_29)
+[![Instagram](https://img.shields.io/badge/Instagram-arghaneel__das-E4405F?logo=instagram&logoColor=white)](https://instagram.com/arghaneel_das)
 
 Open to internships and collaborations.
 
