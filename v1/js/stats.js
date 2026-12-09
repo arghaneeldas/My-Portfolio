@@ -12,9 +12,9 @@
 (() => {
 'use strict';
 
-const USERS = { github: 'Arghaneel', leetcode: 'arghaneel_das' };
+const USERS = { github: 'arghaneeldas', leetcode: 'arghaneel_das' };
 const ROOT = new URL('../', (document.currentScript && document.currentScript.src) || location.href);
-const CACHE_KEY = 'ad-live-stats-v1';
+const CACHE_KEY = 'ad-live-stats-v2';
 const GH_EVERY = 5 * 60e3;   // GitHub allows 60 unauthenticated requests/hour per visitor
 const LC_EVERY = 10 * 60e3;
 const DAY = 864e5;
@@ -106,8 +106,8 @@ async function liveGithub(prev) {
     const u = USERS.github;
     const head = { headers: { Accept: 'application/vnd.github+json' } };
     const [p, repos] = await Promise.all([
-        fetch(`https://api.github.com/users/${u}`, head).then(r => { if (!r.ok) throw new Error(`GitHub ${r.status}`); return r.json(); }),
-        fetch(`https://api.github.com/users/${u}/repos?sort=pushed&direction=desc&per_page=100&type=owner`, head).then(r => { if (!r.ok) throw new Error(`GitHub ${r.status}`); return r.json(); })
+        getJSON(`https://api.github.com/users/${u}`),
+        getJSON(`https://api.github.com/users/${u}/repos?sort=pushed&direction=desc&per_page=100&type=owner`)
     ]);
     let contributions = prev?.contributions ?? null;
     try {
