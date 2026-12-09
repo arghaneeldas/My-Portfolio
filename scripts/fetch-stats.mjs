@@ -17,7 +17,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
-const GH_USER = process.env.GITHUB_USERNAME || 'Arghaneel';
+const GH_USER = process.env.GITHUB_USERNAME || 'arghaneeldas';
 const LC_USER = process.env.LEETCODE_USERNAME || 'arghaneel_das';
 const TOKEN = process.env.GITHUB_TOKEN || '';
 const OUT = process.argv[2] || 'v1/data/stats.json';
